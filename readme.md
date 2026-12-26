@@ -20,7 +20,7 @@ Steht eine Tastatur zur Verfügung, lässt sich zwischen den Sendern mit den Tas
 | --- | --- |
 | Öffentlich-Rechtliche | ARD, ZDF, ARTE, Phoenix, 3sat, RBB, NDR, WDR, BR, HR, MDR, SR, SWR, KiKa, alpha, Tagesschau24, ZDFinfo, ZDFneo |
 | Auslandssender | DW Englisch, CBS News |
-| Musik | DasDing, DELUXE MUSIC, DELUXE DANCE, DELUXE RAP |
+| Musik | DasDing, DELUXE MUSIC, DELUXE DANCE, DELUXE RAP, Qello Concerts |
 | Sonstige | Bundestag 1+2, muenchen.tv, ErzTV |
 
 Die meisten Streams der Öffentlich-Rechtlichen sind **geo-gesperrt**: Außerhalb Deutschlands antworten sie mit „403 Access Denied“ oder leiten auf eine internationale Variante mit eingeschränktem Programm um (z.&nbsp;B. ARD, NDR, WDR, BR, HR, KiKa). Die Bundestag-Streams laufen nur während der Sitzungen und liegen derzeit nur in 270p vor.
