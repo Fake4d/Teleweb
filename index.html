@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="de" data-bs-theme="dark">
 <head>
+	<meta charset="utf-8">
 	<script>
-		const TelewebVersion = 'Refresh 2026 · Stand 13.09.2026';
+		const TelewebVersion = 'Refresh 2026 · Stand 26.12.2026';
 
 		// Reihenfolge = Reihenfolge der Knöpfe und der Zapp-Reihenfolge (+/-).
 		// Ein Sender kann statt einer URL auch eine Liste haben: Fällt eine Quelle aus,
@@ -11,9 +12,9 @@
 		// Deutschlands 403 oder leiten auf eine internationale Variante um.
 		const SenderListe = {
 			'ARD' : 'https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8',
-			'ZDF' : 'https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8',
+			'ZDF' : 'https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8',
 			'ARTE' : 'https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/master.m3u8',
-			'Phoenix' : 'https://zdf-hls-19.akamaized.net/hls/live/2016502/de/veryhigh/master.m3u8',
+			'Phoenix' : 'https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8',
 			'3sat' : 'https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8',
 			'RBB' : 'https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/index.m3u8',
 			'NDR' : 'https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_nds/master.m3u8',
@@ -47,7 +48,6 @@
 		};
 	</script>
 
-	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Teleweb – schlichter Zugriff auf das Live-Programm der Öffentlich-Rechtlichen und einiger frei empfangbarer Sender.">
 	<meta name="theme-color" content="#000000">
@@ -62,8 +62,11 @@
 	<style>
 		body { background: black !important; }
 		.btn-space { margin-bottom: 10px; }
-		.btn:focus, .btn:active { outline: none !important; box-shadow: none !important; }
+		/* Fokusrahmen nur bei Tastaturbedienung zeigen */
+		.btn:focus:not(:focus-visible) { outline: none !important; box-shadow: none !important; }
 		.btn svg { width: 1.25em; height: 1.25em; vertical-align: -0.2em; }
+		/* Schmale Handys: alle fünf Steuerknöpfe in einer Zeile halten */
+		@media (max-width: 359.98px) { .steuerung .btn { padding-left: .75rem; padding-right: .75rem; } }
 	</style>
 </head>
 <body>
@@ -93,6 +96,9 @@
 			</div>
 		</div>
 
+		<!-- Bleibt immer im Dokument (nur der Inhalt wechselt), damit Screenreader die Meldung vorlesen -->
+		<div role="status" id="stoerung"></div>
+
 		<div class="row pt-4">
 			<div class="col-auto me-auto d-none d-sm-block">
 				<button class="btn btn-lg btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#SenderPanel" aria-expanded="false" aria-controls="SenderPanel">
@@ -100,7 +106,7 @@
 				</button>
 			</div>
 
-			<div class="col-auto ms-auto">
+			<div class="col-auto ms-auto d-flex gap-1 steuerung">
 				<div class="btn-group btn-group-lg" role="group" aria-label="Steuerung">
 					<button id="mute-video" type="button" class="btn btn-secondary" aria-label="Ton ein/aus" title="Ton ein/aus (M)">
 						<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" id="symbol-leise">
@@ -129,8 +135,6 @@
 						<path d="M8 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5z"/>
 					</svg>
 				</button>
-			</div>
-			<div class="col-1 d-none d-lg-block">
 				<button id="fullscreen" type="button" class="btn btn-lg btn-primary" aria-label="Vollbild" title="Vollbild (F)">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
 						<path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5M.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5"/>
@@ -162,7 +166,7 @@
 		</div>
 	</div>
 
-	<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.3/dist/hls.min.js" integrity="sha384-cciJ0zi8d1uMKC2zJd7jvPY4HQt7W4ByUI/FlMkltvBi31aW61rcpVBhpmW8/NwX" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js" integrity="sha384-OYXwUsBNRex9vwWB4Qxhv5BJQXmysScivKT6Q/AC3xiCOcczxtUcVMrTZ4DbM7M2" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 	<script>
 		document.getElementById('version').textContent = 'Teleweb ' + TelewebVersion;
@@ -171,13 +175,18 @@
 		const senderPanel = document.getElementById('sender');
 		const senderKnoepfe = [document.getElementById('senderknopf'), document.getElementById('senderknopf-sm')];
 		const senderNamen = Object.keys(SenderListe);
+		const stoerung = document.getElementById('stoerung');
 		let senderIndex = 0;
 		let hls = null;
 
-		// Wiedergabeweg: hls.js (MSE) oder natives HLS (Safari / iOS). Falls hls.js nicht
-		// geladen werden konnte (CDN nicht erreichbar), bleibt der native Weg übrig.
+		// Wiedergabeweg: Geräte mit AirPlay (Safari, iOS) spielen HLS nativ, weil hls.js dort
+		// die Fernwiedergabe abschaltet. Alle anderen nutzen hls.js, auch wenn sie wie neuere
+		// Chrome-Versionen natives HLS melden. Falls hls.js nicht geladen werden konnte
+		// (CDN nicht erreichbar), bleibt der native Weg übrig.
 		const hlsJsVerfuegbar = typeof Hls !== 'undefined' && Hls.isSupported();
 		const nativesHls = video.canPlayType('application/vnd.apple.mpegurl') !== '';
+		const airPlay = 'webkitShowPlaybackTargetPicker' in video || 'WebKitPlaybackTargetAvailabilityEvent' in window;
+		const nativSpielen = nativesHls && (airPlay || !hlsJsVerfuegbar);
 		if (!hlsJsVerfuegbar && !nativesHls) {
 			document.getElementById('hinweis').hidden = false;
 		}
@@ -200,54 +209,182 @@
 			senderPanel.append(knopf, ' ');
 		});
 
-		function playTV(index, quelle = 0) {
+		// Störungen: Fällt ein Sender aus, werden erst seine weiteren Quellen probiert, danach
+		// beginnt es nach den Wartezeiten (Sekunden) wieder bei der ersten. Zum Schluss bleibt
+		// der Knopf "Jetzt versuchen".
+		const WARTEZEITEN = [3, 10, 30, 60];
+		const STILLSTAND = 20;	// Sekunden ohne Fortschritt, ab denen eine Quelle als ausgefallen gilt
+		const STABIL = 60;		// Sekunden Wiedergabe, nach denen die Versuche neu zählen; muss länger
+								// sein als der Vorrat einer eingefrorenen Playlist
+
+		let versuch = 0;			// bisherige Neuversuche für den aktuellen Sender
+		let wiederholung = null;	// Timer des nächsten Neuversuchs
+		let ausfall = null;			// meldet den Ausfall des laufenden Starts; null = es läuft keiner
+		let nachPause = null;		// in einer Pause aufgetretener Ausfall, erst beim Weiterspielen behandeln
+		let pausiert = false;		// vom Nutzer angehalten
+		let hatGespielt = false, laufzeit = 0, stillstand = 0, letztePosition = NaN, letzterPuffer = 0;
+
+		function playTV(index) {
 			senderIndex = (index + senderNamen.length) % senderNamen.length;
 			const name = senderNamen[senderIndex];
-			const quellen = [].concat(SenderListe[name]);
-			const url = quellen[quelle];
-			// Bei Ausfall zur nächsten hinterlegten Quelle des Senders wechseln
-			const naechsteQuelle = () => {
-				if (quelle + 1 >= quellen.length) return false;
-				playTV(senderIndex, quelle + 1);
-				return true;
-			};
+			versuch = 0;
+			meldung('');
+			lauft(name);
+			if ('mediaSession' in navigator) {
+				navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: 'Teleweb' });
+			}
+			starten(0);
+		}
 
+		function starten(quelle) {
+			anhalten();
+			if (!nativSpielen && !hlsJsVerfuegbar) return;	// der Hinweis steht schon auf der Seite
+
+			const quellen = [].concat(SenderListe[senderNamen[senderIndex]]);
+			hatGespielt = pausiert = false;
+			laufzeit = stillstand = letzterPuffer = 0;
+			letztePosition = NaN;
+
+			// Jeder Start hat seine eigene Ausfallfunktion: Nachzügler eines früheren Starts
+			// und doppelte Meldungen laufen dadurch ins Leere.
+			const dieserAusfall = () => {
+				if (ausfall !== dieserAusfall) return;
+				// Bewusst pausiert: nicht von selbst wieder loslegen. Das Pause-Ereignis kommt
+				// verzögert, deshalb zusätzlich den Zustand des Videos ansehen.
+				if (pausiert || (hatGespielt && video.paused && !video.error && !video.ended)) {
+					nachPause = dieserAusfall;
+					meldung(senderNamen[senderIndex] + ' wurde unterbrochen.');
+					return;
+				}
+				if (quelle + 1 < quellen.length) starten(quelle + 1);
+				else spaeterNochmal();
+			};
+			ausfall = dieserAusfall;
+
+			if (nativSpielen) {
+				video.onerror = dieserAusfall;
+				video.src = quellen[quelle];
+			} else {
+				const instanz = new Hls();
+				let reparaturen = 0;
+				hls = instanz;
+				instanz.on(Hls.Events.MANIFEST_PARSED, () => { if (instanz === hls && !pausiert) abspielen(); });
+				instanz.on(Hls.Events.ERROR, (event, data) => {
+					if (!data.fatal || instanz !== hls) return;
+					if (data.type === Hls.ErrorTypes.MEDIA_ERROR && reparaturen++ < 2) instanz.recoverMediaError();
+					else dieserAusfall();
+				});
+				instanz.loadSource(quellen[quelle]);
+				instanz.attachMedia(video);
+			}
+			video.onended = dieserAusfall;	// ein Livestream endet nicht von selbst
+			abspielen();
+		}
+
+		// Verbietet der Browser den Start ohne Klick, ist das kein Ausfall, aber einen Hinweis
+		// wert. Andere Ablehnungen (etwa durch einen Senderwechsel überholt) sind belanglos.
+		function abspielen() {
+			const start = ausfall;
+			video.play().catch((fehler) => {
+				if (fehler.name === 'NotAllowedError' && start === ausfall) {
+					meldung('Der Browser hat den automatischen Start verhindert.', 'Abspielen');
+				}
+			});
+		}
+
+		// Laufenden Start beenden. Das native src bleibt stehen, damit beim Zappen
+		// Vollbild und AirPlay erhalten bleiben.
+		function anhalten() {
+			clearTimeout(wiederholung);
+			ausfall = nachPause = video.onerror = video.onended = null;
 			if (hls) {
 				hls.destroy();
 				hls = null;
 			}
-
-			if (hlsJsVerfuegbar) {
-				const instanz = new Hls();
-				hls = instanz;
-				instanz.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-				instanz.on(Hls.Events.ERROR, (event, data) => {
-					// Nur die aktuell laufende Instanz behandeln, keine Nachzügler eines alten Senders
-					if (!data.fatal || instanz !== hls) return;
-					if (naechsteQuelle()) return;
-					if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-						instanz.startLoad();
-					} else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-						instanz.recoverMediaError();
-					} else {
-						instanz.destroy();
-						hls = null;
-					}
-				});
-				instanz.loadSource(url);
-				instanz.attachMedia(video);
-			} else if (nativesHls) {
-				video.onerror = () => { naechsteQuelle(); };
-				video.src = url;
-				video.play().catch(() => {});
-			}
-
-			lauft(name);
-			speicher.schreiben('teleweb-sender', name);
-			if ('mediaSession' in navigator) {
-				navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: 'Teleweb' });
-			}
 		}
+
+		function spaeterNochmal() {
+			anhalten();
+			video.pause();	// sonst könnte sich die alte native Quelle in der Wartezeit zurückmelden
+			const text = senderNamen[senderIndex] + ' ist gerade nicht erreichbar.';
+			if (versuch < WARTEZEITEN.length) {
+				const warten = WARTEZEITEN[versuch++];
+				meldung(text + ' Neuer Versuch in ' + warten + ' Sekunden.');
+				wiederholung = setTimeout(() => {
+					meldung(text + ' Neuer Versuch läuft …');
+					starten(0);
+				}, warten * 1000);
+				return;
+			}
+			meldung(text);
+			video.removeAttribute('src');
+			video.load();
+			// Im Vollbild wären Meldung und Knopf nicht zu sehen
+			if (document.fullscreenElement || document.webkitFullscreenElement) vollbild();
+			else if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
+		}
+
+		function meldung(text, beschriftung = 'Jetzt versuchen') {
+			stoerung.replaceChildren();
+			if (!text) return;
+			const kasten = document.createElement('div');
+			kasten.className = 'alert alert-warning d-flex flex-wrap align-items-center gap-2 mt-2 mb-0';
+			const knopf = document.createElement('button');
+			knopf.type = 'button';
+			knopf.className = 'btn btn-sm btn-dark ms-auto';
+			knopf.textContent = beschriftung;
+			knopf.addEventListener('click', () => playTV(senderIndex));
+			kasten.append(text, knopf);
+			stoerung.append(kasten);
+		}
+
+		// Überwachung: Fehlerereignisse allein genügen nicht, ein eingefrorener Stream meldet
+		// keinen Fehler. Deshalb einmal je Sekunde nachsehen, ob es wirklich weitergeht.
+		setInterval(() => {
+			if (!ausfall) return;
+			const position = video.currentTime;
+			const puffer = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
+			const schritt = position - letztePosition;
+			// Größere Sprünge sind Spulen oder das Aufschließen zur Live-Position
+			const spielt = schritt > 0 && schritt < 5 && !video.seeking;
+			const laedt = puffer !== letzterPuffer;
+			letztePosition = position;
+			letzterPuffer = puffer;
+
+			if (spielt) {
+				if (!hatGespielt) {
+					hatGespielt = true;
+					meldung('');
+					// Erst jetzt merken, damit ein toter Sender nicht zum Startsender wird
+					speicher.schreiben('teleweb-sender', senderNamen[senderIndex]);
+				}
+				if (++laufzeit >= STABIL) versuch = 0;
+			}
+			const verborgen = document.hidden && !document.pictureInPictureElement;
+			if (spielt || video.paused || verborgen || video.webkitCurrentPlaybackTargetIsWireless) {
+				stillstand = 0;
+			} else {
+				// Solange noch Daten ankommen (langsames Netz), dreimal so lange Geduld haben
+				stillstand += laedt ? 1 / 3 : 1;
+				if (stillstand >= STILLSTAND) ausfall();
+			}
+		}, 1000);
+
+		// Bei Fehler oder Ende hält der Browser selbst das Video an, das ist keine bewusste Pause
+		video.addEventListener('pause', () => {
+			if (ausfall && !video.error && !video.ended) pausiert = true;
+		});
+		video.addEventListener('play', () => {
+			pausiert = false;
+			const nachholen = nachPause;
+			nachPause = null;
+			if (nachholen) nachholen();
+		});
+
+		// Netz wieder da oder Seite wieder im Vordergrund: bei einer Störung gleich neu versuchen
+		function beiStoerungNeu() { if (!ausfall && stoerung.hasChildNodes()) playTV(senderIndex); }
+		window.addEventListener('online', beiStoerungNeu);
+		document.addEventListener('visibilitychange', () => { if (!document.hidden) beiStoerungNeu(); });
 
 		function lauft(name) {
 			for (const knopf of senderPanel.children) {
@@ -271,8 +408,9 @@
 		// wenn über die nativen Player-Bedienelemente stummgeschaltet wird.
 		function tonAnzeigen() {
 			const stumm = video.muted;
-			document.getElementById('symbol-leise').hidden = !stumm;
-			document.getElementById('symbol-laut').hidden = stumm;
+			// SVG-Elemente kennen die Eigenschaft "hidden" nicht, nur das Attribut
+			document.getElementById('symbol-leise').toggleAttribute('hidden', !stumm);
+			document.getElementById('symbol-laut').toggleAttribute('hidden', stumm);
 			const knopf = document.getElementById('mute-video');
 			knopf.classList.toggle('btn-primary', !stumm);
 			knopf.classList.toggle('btn-secondary', stumm);
@@ -285,12 +423,12 @@
 				if (document.exitFullscreen) document.exitFullscreen();
 				else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
 			} else if (video.requestFullscreen) {
-				video.requestFullscreen();
+				video.requestFullscreen().catch(() => {});
 			} else if (video.webkitRequestFullscreen) {
 				video.webkitRequestFullscreen();
 			} else if (video.webkitEnterFullscreen) {
-				// iPhone
-				video.webkitEnterFullscreen();
+				// iPhone; wirft einen Fehler, solange noch kein Video geladen ist
+				try { video.webkitEnterFullscreen(); } catch { /* ignorieren */ }
 			}
 		}
 
@@ -302,13 +440,15 @@
 		document.addEventListener('keydown', (e) => {
 			// Browser-Kürzel wie Strg+F / Cmd+M nicht abfangen
 			if (e.ctrlKey || e.metaKey || e.altKey) return;
+			// Gehaltene Taste nicht als Dauerfeuer werten
+			if (e.repeat) return;
 			switch (e.key) {
 				case '+': hochschalten(); break;
 				case '-': runterschalten(); break;
 				case 'm': case 'M': leise(); break;
 				case 'f': case 'F': vollbild(); break;
 				case 's': case 'S':
-					bootstrap.Collapse.getOrCreateInstance(document.getElementById('SenderPanel')).toggle();
+					if (typeof bootstrap !== 'undefined') bootstrap.Collapse.getOrCreateInstance(document.getElementById('SenderPanel')).toggle();
 					break;
 			}
 		});
@@ -331,7 +471,7 @@
 					video.requestPictureInPicture().catch(() => {});
 				}
 			});
-		} else if (video.webkitSupportsPresentationMode && typeof video.webkitSetPresentationMode === 'function') {
+		} else if (typeof video.webkitSetPresentationMode === 'function' && video.webkitSupportsPresentationMode?.('picture-in-picture')) {
 			pipKnopf.addEventListener('click', () => {
 				video.webkitSetPresentationMode(video.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
 			});
