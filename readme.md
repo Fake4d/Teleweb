@@ -18,14 +18,15 @@ Steht eine Tastatur zur Verfügung, lässt sich zwischen den Sendern mit den Tas
 ### Senderliste
 | Gruppe | Sender |
 | --- | --- |
-| Öffentlich-Rechtliche | ARD, ZDF, ARTE, Phoenix, 3sat, RBB, NDR, WDR, BR, HR, MDR, SR, SWR, KiKa, alpha, Tagesschau24, ZDFinfo, ZDFneo |
+| Öffentlich-Rechtliche | ARD, ZDF, ARTE, Phoenix, 3sat, RBB, NDR, WDR, BR, HR, MDR, SR, SWR, KiKa, info, neo |
+| Nachrichten | tagesschau live, WELT, Euronews (deutsch) |
 | Auslandssender | DW Englisch, CBS News |
 | Musik | DasDing, DELUXE MUSIC, DELUXE DANCE, DELUXE RAP, Qello Concerts |
 | Sonstige | Bundestag 1+2, muenchen.tv, ErzTV |
 
 Die meisten Streams der Öffentlich-Rechtlichen sind **geo-gesperrt**: Außerhalb Deutschlands antworten sie mit „403 Access Denied“ oder leiten auf eine internationale Variante mit eingeschränktem Programm um (z.&nbsp;B. ARD, NDR, WDR, BR, HR, KiKa). Die Bundestag-Streams zeigen außerhalb der Übertragungen nur Hinweistafeln und liegen derzeit nur in 270p vor.
 
-**Zum Jahreswechsel 2026/27** ändert sich das Angebot von ARD und ZDF: tagesschau24 und ARD alpha werden zum 31.12.2026 eingestellt, ZDFinfo und ZDFneo werden zu gemeinsamen Sendern von ARD und ZDF ([Übersicht bei DWDL](https://www.dwdl.de/nachrichten/105741/tagesschau24_one_und_ard_alpha_werden_ende_2026_eingestellt_/)). Die Senderliste hier ist auf dem Stand vom 26.12.2026 und berücksichtigt das noch nicht.
+**Seit dem Jahreswechsel 2026/27** senden tagesschau24 und ARD alpha nicht mehr, ihre Streams zeigen nur noch eine Hinweistafel. Beide sind deshalb aus der Liste genommen. ZDFinfo und ZDFneo heißen jetzt info und neo und sind gemeinsame Sender von ARD und ZDF ([Übersicht bei DWDL](https://www.dwdl.de/nachrichten/105741/tagesschau24_one_und_ard_alpha_werden_ende_2026_eingestellt_/)). Dafür ist [tagesschau live](https://www.tagesschau.de/multimedia/livestreams) dazugekommen, das digitale Nachfolgeangebot der ARD: Es sendet nur mehrmals am Tag, dazwischen steht im Stream eine Hinweistafel. Rund um die Uhr laufen die ebenfalls neuen Nachrichtensender WELT und Euronews. Die Senderliste ist auf dem Stand vom 01.01.2027.
 
 Die Senderliste steht als einfaches Objekt am Anfang der `index.html` und lässt sich dort direkt bearbeiten; die Reihenfolge der Einträge bestimmt die Reihenfolge der Knöpfe und der Zapp-Reihenfolge. Ein Sender kann statt einer URL auch eine Liste von URLs haben: Fällt die erste Quelle aus, probiert der Player automatisch die nächste. DELUXE DANCE und DELUXE RAP nutzen so zuerst die deutschen Samsung-TV-Plus-Streams und dann die 3Q-SDN-Streams, die je nach Standort nicht erreichbar sind. Weitere Streams findet man z.&nbsp;B. bei [iptv-org](https://iptv-org.github.io/).
 
